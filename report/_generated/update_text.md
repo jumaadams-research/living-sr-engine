@@ -1,0 +1,1 @@
+The 2 eligible records ranked 6 and 9 of 13. Almost every record in this batch is a nurse-led diabetes trial, and 5 of the 11 exclusions turn on follow-up length, which a bag-of-words model cannot read. That is the gap the criteria-aware LLM second screener (`src/lsr/screening/llm.py`) is there to close, and why no record is excluded by the ranking alone.

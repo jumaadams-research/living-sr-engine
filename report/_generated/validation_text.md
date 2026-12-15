@@ -1,0 +1,1 @@
+The extractor proposes; a reviewer confirms or corrects; every change is logged. On this run the schema validator rejected 1 automatic extraction before any human saw it (JANSINK2013: an abstract whose PDF conversion turned minus signs into the digit 2).
