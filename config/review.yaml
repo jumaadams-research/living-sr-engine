@@ -1,0 +1,67 @@
+# Living systematic review configuration. Every analysis choice that can change a result
+# lives here or in docs/decision_log.md, so a reviewer can see exactly what ran.
+review:
+  id: nurse-led-t2dm-hba1c
+  title: "Nurse-led care versus usual care for glycaemic control in adults with type 2 diabetes"
+  question: >
+    In adults with type 2 diabetes, does nurse-led care (a nurse plays the central role in
+    follow-up, education, monitoring or titration) lower HbA1c compared with usual care,
+    at >= 6 months of follow-up?
+  pico:
+    population: "Adults (>=18 y) with type 2 diabetes"
+    intervention: "Nurse-led care: nurse case management, education, coaching, telehealth or titration led by nurses"
+    comparator: "Usual care (no nurse-led component)"
+    outcome: "HbA1c (percentage points), longest follow-up >= 6 months"
+  eligibility:
+    include:
+      - "Randomised controlled trial (individual or cluster)"
+      - "Adults with type 2 diabetes"
+      - "Intervention delivered or led by nurses"
+      - "Comparator is usual care"
+      - "HbA1c reported at >= 6 months"
+      - "English language"
+    exclude:
+      - "Quasi-experimental, non-randomised or before-after designs"
+      - "Protocols, conference abstracts, reviews, economic evaluations without new outcome data"
+      - "Follow-up < 6 months"
+      - "Active nurse-led comparator"
+  reference_meta_analysis:
+    citation: "Zhang J, Zheng X, Ma D, Liu C, Ding Y. Nurse-led care versus usual care on cardiovascular risk factors for patients with type 2 diabetes: a systematic review and meta-analysis. BMJ Open 2022;12:e058533."
+    doi: "10.1136/bmjopen-2021-058533"
+    pmid: "35351730"
+    search_date: "2021-12-23"
+    k_hba1c: 12
+    estimate: -0.68
+    lower: -0.85
+    upper: -0.52
+    note: "Reported in the paper as 'mmol/L'; the values are HbA1c percentage points (mean change difference)."
+
+search:
+  active_strategy: v1.1
+  sources: [pubmed, europepmc]
+  monthly_window_days: 35   # overlap guards against indexing lag; dedup removes repeats
+
+screening:
+  features: tfidf            # tfidf | lsa | sbert:specter2 | sbert:pubmedbert
+  model: nb                  # nb | logistic | svm  (D-07)
+  stopping_rule: buscar_95   # see src/lsr/stopping.py
+  target_recall: 0.95
+  llm:
+    enabled: false           # run notebooks/kaggle_llm_screener.ipynb on a GPU, then set true
+    model: "Qwen/Qwen2.5-7B-Instruct"
+    role: "second screener on records the classifier ranks below the stopping point"
+
+analysis:
+  effect_measure: "MD (HbA1c, percentage points), intervention minus control"
+  frequentist: {tau2: REML, hksj: true}
+  bayes:
+    prior_mu: [0.0, 1.0]     # Normal(mean, sd)
+    prior_tau_sd: 0.5        # HalfNormal(sd)
+    draws: 2000
+    chains: 4
+  mid: 0.3                   # minimal important difference, HbA1c pp
+  optimal_information_size: 400
+  indirectness: 0
+
+report:
+  site_title: "Living evidence: nurse-led care and HbA1c in type 2 diabetes"
