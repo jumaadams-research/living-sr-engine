@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID Version="1">21342243</PMID>
+    <Article>
+      <Journal><JournalIssue><PubDate><Year>2011</Year></PubDate></JournalIssue><Title>Diabetes technology &amp; therapeutics</Title></Journal>
+      <ArticleTitle>ROSES: role of self-monitoring of blood glucose and intensive education.</ArticleTitle>
+      <Abstract>
+        <AbstractText Label="METHODS">Randomised trial.</AbstractText>
+        <AbstractText Label="RESULTS">Mean difference -0.5% (95% CI -0.9 to -0.0%).</AbstractText>
+      </Abstract>
+      <AuthorList><Author><LastName>Franciosi</LastName><Initials>M</Initials></Author></AuthorList>
+      <PublicationTypeList><PublicationType>Randomized Controlled Trial</PublicationType></PublicationTypeList>
+    </Article>
+  </MedlineCitation>
+  <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1089/DIA.2010.0151</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>
