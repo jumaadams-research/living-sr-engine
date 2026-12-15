@@ -1,0 +1,18 @@
+study_id,pmid,status,method,estimate,lower,upper,p_value,p_operator,timepoint_months,unit,flags,evidence
+WEINBERGER1995,7730940,chosen,post_means_p,-0.6,,,0.046,=,12.0,%,"follow-up values, not baseline-adjusted","for FBS (174.1 mg/dL vs 193.1 mg/dL, p = 0.011) and GHb (10.5% vs 11.1%, p = 0.046"
+HORNSTEN2005,15811567,chosen,md_p,-0.94,,,0.001,<,12.0,%,sign inferred from wording,group showed lower HbA1c levels (mean difference 0.94%; P < 0.001
+KIM2007,,no candidate,,,,,,,,,,
+VOS2019,,no candidate,,,,,,,,,,
+AZAMI2018,,no candidate,,,,,,,,,,
+JAYASURIYA2015,,no candidate,,,,,,,,,,
+GUO2019,,no candidate,,,,,,,,,,
+TANG2013,23171659,alternative,change_means_p,-0.66,,,0.001,<,6.0,%,,"INT, n=193) group had significantly reduced A1C at 6 months (-1.32% INT vs -0.66% UC; p<0.001"
+TANG2013,23171659,chosen,change_means_p,-0.19,,,0.133,=,12.0,%,,"At 12 months, the differences were not significant (-1.14% INT vs -0.95% UC; p=0.133"
+FRANCIOSI2011,21342243,chosen,md_ci,-0.5,-0.9,-0.0,0.04,=,6.0,%,,"mmol/mol) in the control group, with an absolute mean difference between groups of -0.5% (95% CI -0.9 to -0.0%; P = 0.04) (-"
+JANSINK2013,23659710,chosen,md_ci,0.13,0.35,20.8,,=,14.0,%,CI bounds swapped,"14 months, as shown by HbA1c levels (difference between groups = 0.13; CI 20.8-0.35) and diet (fat"
+ODNOLETKOVA2016,26872105,alternative,md_ci,-0.183,-0.366,-0.0915,,=,6.0,mmol/mol,converted mmol/mol -> % (difference scale),in favour of telecoaching were: HbA1c -2 (95% CI -4; -1) mmol/mol [-0.
+ODNOLETKOVA2016,26872105,chosen,md_ci,-0.183,-0.2745,-0.0,,=,18.0,mmol/mol,converted mmol/mol -> % (difference scale),"At 18 months, the difference in HbA1c was: -2 (95% CI -3;-0) mmol/mol [-0."
+ALLENJAWI2017,30603312,chosen,md_p,-0.55,,,0.012,=,12.0,%,between-group status of difference unclear,"group had statistically significant improvements in HbA1c (-0.55 %, p = 0.012)"
+MORGAN2013,,no candidate,,,,,,,,,,
+LI2022,,no candidate,,,,,,,,,,
+KIMSH2022,,no candidate,,,,,,,,,,

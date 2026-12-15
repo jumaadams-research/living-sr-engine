@@ -1,0 +1,15 @@
+study_id,event,by
+WEINBERGER1995,"flag resolved: follow-up values, not baseline-adjusted -> accepted",claude-assist (provisional - confirm)
+WEINBERGER1995,validated,schema
+HORNSTEN2005,corrected estimate: -0.94 -> -0.94,claude-assist (provisional - confirm)
+HORNSTEN2005,validated,schema
+TANG2013,corrected timepoint_months: 12 -> 12,claude-assist (provisional - confirm)
+TANG2013,validated,schema
+FRANCIOSI2011,validated,schema
+JANSINK2013,corrected lower: 0.35 -> -0.09,claude-assist (provisional - confirm)
+JANSINK2013,corrected upper: 20.8 -> 0.35,claude-assist (provisional - confirm)
+JANSINK2013,validated,schema
+ODNOLETKOVA2016,corrected timepoint_months: 18 -> 18,claude-assist (provisional - confirm)
+ODNOLETKOVA2016,validated,schema
+ALLENJAWI2017,flag resolved: between-group status of difference unclear -> accepted as between-group,claude-assist (provisional - confirm)
+ALLENJAWI2017,validated,schema
