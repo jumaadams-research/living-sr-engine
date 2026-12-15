@@ -1,0 +1,12 @@
+version: v1.0
+created: 2026-12-06
+author: "J. A. Awiti"
+note: >
+  Mirrors the concepts of the reference review (Zhang 2022): type 2 diabetes AND
+  nurse-led AND RCT. Kept for provenance; superseded by v1.1.
+pubmed: >
+  ("Diabetes Mellitus, Type 2"[Mesh] OR "type 2 diabetes"[tiab] OR "type II diabetes"[tiab] OR T2DM[tiab])
+  AND ("Practice Patterns, Nurses'"[Mesh] OR "Nurse's Role"[Mesh] OR nurse-led[tiab] OR "nurse led"[tiab])
+  AND (randomized controlled trial[pt] OR randomi*[tiab])
+europepmc: >
+  ("type 2 diabetes" OR T2DM) AND ("nurse-led" OR "nurse led") AND (randomised OR randomized)

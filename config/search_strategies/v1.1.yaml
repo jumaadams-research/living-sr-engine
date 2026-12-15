@@ -1,0 +1,24 @@
+version: v1.1
+created: 2026-12-06
+author: "J. A. Awiti"
+changes_from: v1.0
+change_reason: >
+  v1.0 relies on nurse-role MeSH terms and 'nurse-led'. Trials that describe practice
+  nurses, nurse case managers or nurse telecoaching without those words were missed
+  (e.g. Blackberry 2013, Ismail 2018). v1.1 adds nurse-role free-text synonyms and an
+  HbA1c block so the extra recall does not flood screening.
+pubmed: >
+  ("Diabetes Mellitus, Type 2"[Mesh] OR "type 2 diabetes"[tiab] OR "type II diabetes"[tiab] OR T2DM[tiab])
+  AND ("Practice Patterns, Nurses'"[Mesh] OR "Nurse's Role"[Mesh] OR "Nurses"[Mesh] OR nurse-led[tiab]
+       OR "nurse led"[tiab] OR "practice nurse*"[tiab] OR "nurse case manag*"[tiab]
+       OR "nurse care manag*"[tiab] OR telenurs*[tiab] OR "diabetes nurse*"[tiab]
+       OR "nurse practitioner*"[tiab] OR "nurse-coordinated"[tiab] OR "nurse educator*"[tiab])
+  AND ("Glycated Hemoglobin"[Mesh] OR HbA1c[tiab] OR "A1C"[tiab] OR "glycated haemoglobin"[tiab]
+       OR "glycated hemoglobin"[tiab] OR "glycosylated h*emoglobin"[tiab] OR "glycaemic control"[tiab]
+       OR "glycemic control"[tiab])
+  AND (randomized controlled trial[pt] OR randomi*[tiab] OR "cluster random*"[tiab])
+  NOT (animals[mh] NOT humans[mh])
+europepmc: >
+  ("type 2 diabetes" OR T2DM) AND (nurse* AND (led OR "case manag*" OR coach* OR practice))
+  AND (HbA1c OR "glycated haemoglobin" OR "glycated hemoglobin" OR "glycaemic control" OR "glycemic control")
+  AND (randomised OR randomized)
