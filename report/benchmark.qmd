@@ -1,0 +1,40 @@
+---
+title: "Screening benchmark"
+subtitle: "Can active learning keep a review current while missing no more than 5% of relevant studies?"
+date: last-modified
+---
+
+{{< include _generated/bench_headline.md >}}
+
+::: {.callout-important}
+**Which datasets.** The run published here uses the 27 fully labelled reviews of the ASReview benchmark collection (titles, abstracts and final inclusion labels, openly hosted on GitHub; six of them are also in SYNERGY). The 26-review SYNERGY set needs OpenAlex to rebuild its abstracts, so it runs in the `synergy-benchmark` GitHub Actions workflow with exactly the same code; its tables appear on this page once that workflow has run. Biomedical embeddings (SPECTER2, PubMedBERT) and the open-weight LLM screener run on a Kaggle GPU from `notebooks/`.
+:::
+
+## Recall as screening proceeds
+
+![Median recall across all reviews and seeds (lines) with the 10th–90th percentile band.](figures/bench_recall.png)
+
+{{< include _generated/bench_models.md >}}
+
+WSS@95 = (N − records screened to reach 95% recall) / N − 0.05 (Cohen et al. 2006). ATD = average position of a relevant record as a fraction of N. Every run starts from one random relevant and one random irrelevant record, retrains with the BMI schedule (batch grows by 10% each round), and counts the two seed records as screened.
+
+## Per review
+
+![WSS@95 per review (median of 5 seeds).](figures/bench_wss.png)
+
+{{< include _generated/bench_datasets.md >}}
+
+## When to stop
+
+Each rule sees only what a reviewer would see: the labels screened so far, in order.
+
+![Recall at the moment each rule stopped vs effort, TF-IDF + NB, all reviews and seeds. Dashed line: 95% recall.](figures/bench_stopping.png)
+
+{{< include _generated/bench_stopping.md >}}
+
+- **buscar_95**: hypergeometric test that rejects "recall < 95%" at α = 0.05 (Callaghan & Müller-Hansen 2020).
+- **knee**: gain-curve slope ratio ≥ 156 − min(relevant, 150) after ≥ 150 records (Cormack & Grossman 2016); built for large collections, it often never fires on small reviews.
+- **target_10**: random sample until 10 relevant "targets" are found, then screen until all are recovered (Cormack & Grossman 2016); its cost includes the random sample.
+- **heuristic_k / safe**: stop after *k* consecutive irrelevant records; SAFE also requires ≥ 10% screened and k = max(50, 5% of N) (Boetje & van de Schoot 2024).
+
+**Engine default.** `buscar_95` is the stopping rule in `config/review.yaml`, because it is the only rule that met the review's own requirement in every run. In the monthly update the records below the stopping point are sent to the LLM second screener rather than discarded silently.

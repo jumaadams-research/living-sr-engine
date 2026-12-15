@@ -1,0 +1,10 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Nunito", "Segoe UI", system-ui, sans-serif;
+$headings-font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+$body-color: #1f2937;
+$primary: #1e40af;
+$link-color: #1d4ed8;
+$font-size-root: 17px;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap";
+/*-- scss:rules --*/
+h1, h2, h3 { font-weight: 800; color: #1e3a8a; }

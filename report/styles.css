@@ -1,0 +1,11 @@
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 1.2rem 0 1.6rem; }
+.kpi { background: #eff6ff; border-radius: 18px; padding: 16px 18px; border: 1px solid #dbeafe; }
+.kpi-value { display: block; font-size: 1.9rem; font-weight: 800; color: #1e3a8a; line-height: 1.1; }
+.kpi-label { display: block; font-size: .9rem; color: #475569; margin-top: 6px; }
+.kpi-very-low, .kpi-low { background: #fff7ed; border-color: #fed7aa; }
+.kpi-very-low .kpi-value, .kpi-low .kpi-value { color: #c2410c; }
+.kpi-moderate { background: #fefce8; border-color: #fde68a; }
+.kpi-high { background: #ecfdf5; border-color: #a7f3d0; }
+.callout { border-radius: 14px !important; }
+table { font-size: .9rem; }
+img { border-radius: 12px; }

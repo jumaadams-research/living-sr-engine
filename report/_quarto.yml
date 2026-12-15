@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: _site
+  render: [index.qmd, benchmark.qmd, methods.qmd, changelog.md]
+
+website:
+  title: "Living SR engine"
+  navbar:
+    background: "#1e3a8a"
+    left:
+      - {href: index.qmd, text: "Living review"}
+      - {href: benchmark.qmd, text: "Screening benchmark"}
+      - {href: methods.qmd, text: "Methods & decisions"}
+      - {href: changelog.md, text: "Changelog"}
+  page-footer:
+    center: "Built by the living-sr-engine pipeline · data from PubMed / Europe PMC · code MIT"
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    page-layout: article
+    fig-responsive: true

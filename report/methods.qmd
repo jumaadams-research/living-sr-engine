@@ -1,0 +1,6 @@
+---
+title: "Methods and decision log"
+date: last-modified
+---
+
+{{< include ../docs/decision_log.md >}}

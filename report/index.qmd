@@ -1,0 +1,69 @@
+---
+title: "Nurse-led care and HbA1c in type 2 diabetes"
+subtitle: "A living systematic review, updated automatically every month"
+date: last-modified
+---
+
+{{< include _generated/kpis.md >}}
+
+{{< include _generated/headline.md >}}
+
+::: {.callout-note}
+**What "living" means here.** On the 2nd of each month a GitHub Actions job re-runs the versioned PubMed and Europe PMC searches, removes duplicates, ranks new records with the active-learning model, opens a screening issue for the reviewer, re-extracts and re-pools, regenerates the GRADE table and PRISMA diagram, and redeploys this page. The [changelog](changelog.md) records every run.
+:::
+
+## Pooled estimate
+
+![Each square is one trial (size = random-effects weight); dotted line = 95% prediction interval. The dashed grey line marks the 0.3-point minimal important difference.](figures/forest.png)
+
+{{< include _generated/sensitivity.md >}}
+
+## How the evidence accumulated
+
+![Cumulative random-effects estimate as trials are added in order of publication; the orange band is the published meta-analysis.](figures/cumulative.png)
+
+## Posterior for the average effect
+
+![Posterior of μ under μ ~ Normal(0, 1) and τ ~ HalfNormal(0.5); priors justified in the decision log.](figures/posterior.png)
+
+## Certainty of evidence (GRADE, generated from the data)
+
+{{< include _generated/grade.md >}}
+
+## Included trials and the numbers behind them
+
+Every value is traceable to a verbatim span of the abstract. Where only a p-value was reported, the standard error is back-calculated (Altman & Bland 2011); for "p < x" the bound is used, which errs towards a wider interval.
+
+::: {.column-page}
+{{< include _generated/studies.md >}}
+:::
+
+### Included but not yet pooled
+
+{{< include _generated/awaiting.md >}}
+
+### Human-check log
+
+{{< include _generated/validation_text.md >}}
+
+{{< include _generated/corrections.md >}}
+
+## Screening this month's records
+
+The update batch, ranked by a model trained only on decisions made before it arrived:
+
+{{< include _generated/update_ranking.md >}}
+
+{{< include _generated/update_text.md >}}
+
+{{< include _generated/audit_text.md >}}
+
+{{< include _generated/audit.md >}}
+
+## Flow of records
+
+![](figures/prisma.svg)
+
+## Run history
+
+{{< include _generated/runs.md >}}
