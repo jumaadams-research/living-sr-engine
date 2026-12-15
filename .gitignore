@@ -7,3 +7,4 @@ report/.quarto/
 *.npy
 .ipynb_checkpoints/
 data/benchmark/raw/
+benchmark/results/*/runs/
