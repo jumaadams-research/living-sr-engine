@@ -127,8 +127,20 @@ def run(datasets: dict[str, pd.DataFrame], configs: list[str], seeds: list[int],
         Parallel(n_jobs=n_jobs, backend="loky")(delayed(work)(*j) for j in jobs)
 
 
+def ensure_runs(out_dir: str | Path) -> Path:
+    """Unpack ``runs.tar.gz`` (how run files are stored in git) if the folder is absent."""
+    out_dir = Path(out_dir)
+    tar = out_dir.parent / "runs.tar.gz"
+    if not any(out_dir.glob("*.json")) and tar.exists():
+        import tarfile
+        with tarfile.open(tar) as t:
+            t.extractall(out_dir.parent, filter="data")
+    return out_dir
+
+
 def collect(out_dir: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (per-run metrics, per-run stopping outcomes)."""
+    out_dir = ensure_runs(out_dir)
     runs, stops = [], []
     for f in sorted(Path(out_dir).glob("*.json")):
         r = json.loads(f.read_text())
@@ -142,6 +154,7 @@ def collect(out_dir: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def curves(out_dir: str | Path) -> pd.DataFrame:
+    out_dir = ensure_runs(out_dir)
     rows = []
     for f in sorted(Path(out_dir).glob("*.json")):
         r = json.loads(f.read_text())
