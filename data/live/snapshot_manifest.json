@@ -1,0 +1,11 @@
+{
+  "retrieved": "2026-12-06",
+  "tool": "PubMed connector (NCBI E-utilities) \u2014 container network had no direct NCBI access",
+  "queries": [
+    "nurse-led HbA1c type 2 diabetes meta-analysis (reference-review identification)",
+    "author/year queries for the 13 trials in the reference review (with companion reports returned by the same queries)",
+    "nurse-led type 2 diabetes HbA1c AND randomized controlled trial[Publication Type] (34 hits)"
+  ],
+  "n_records": 61,
+  "note": "Offline snapshot used to replay the pipeline. In GitHub Actions the full v1.1 strategy runs against E-utilities and Europe PMC."
+}
